@@ -4,8 +4,8 @@
 #include "core/pack/PackRegistry.h"
 #include "core/RigKitEngine.h"
 #include "MWindow.h"
-#include "Mui.h"
 #include "SkippedKeysWindow.h"
+#include "rigImGui.h"
 
 #include <memory>
 #include <spdlog/spdlog.h>
@@ -20,19 +20,26 @@ bool rigDocumentShell::init() {
 }
 
 void rigDocumentShell::setup() {
+	ensureSkippedKeys();
+}
+
+void rigDocumentShell::onUiAttached() {
+	ensureSkippedKeys();
+}
+
+void rigDocumentShell::ensureSkippedKeys() {
 	auto* engine = getEngine();
 	if (!engine) {
 		return;
 	}
-	// Edit Mode feature is host-owned (Viewer calls enableEditMode; Player does not).
-	auto* ui = engine->getUiManager();
-	if (!ui) {
+	// Edit Mode is host-owned (Viewer calls enableEditMode; Player does not).
+	if (!engine->getUiManager()) {
 		spdlog::warn("[rigDocumentShell] no IMui - chrome skipped (need rigImGui)");
 		return;
 	}
-	auto* mui = dynamic_cast<Mui*>(ui);
+	auto* mui = authorMui(*engine);
 	auto* wm = mui ? mui->getWindowManager() : nullptr;
-	if (!wm) {
+	if (!wm || wm->getWindow<SkippedKeysWindow>("Skipped keys")) {
 		return;
 	}
 	wm->createWindow<SkippedKeysWindow>(&m_shell);

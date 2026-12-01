@@ -14,11 +14,13 @@ class rigDocumentShell : public IPack {
 	rigDocumentShell();
 	bool init() override;
 	void setup() override;
+	void onUiAttached() override;
 
 	DocumentShell& shell() { return m_shell; }
 	const DocumentShell& shell() const { return m_shell; }
 
   private:
+	void ensureSkippedKeys();
 	DocumentShell m_shell;
 };
 
