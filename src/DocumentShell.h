@@ -7,6 +7,9 @@
 namespace rigkit {
 
 class IMui;
+namespace gui {
+class GuiShell;
+}
 
 /**
  * @brief Shared document-host chrome (Viewer / Player).
@@ -55,7 +58,7 @@ class DocumentShell {
   private:
 	OpenPathFn m_onOpen;
 	NeedsPlayerFn m_onNeedsPlayer;
-	IMui* m_ui = nullptr;
+	gui::GuiShell* m_shell = nullptr;
 	std::vector<std::string> m_filters{".rig", ".json", ".pg"};
 	std::string m_title;
 	std::vector<std::string> m_skipped;

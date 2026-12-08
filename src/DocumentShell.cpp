@@ -2,29 +2,35 @@
 
 #include <spdlog/spdlog.h>
 #include "core/IMui.h"
+#include "core/RigKitEngine.h"
+#include "rigGui.h"
 
 namespace rigkit {
 
 void DocumentShell::attachChrome(IMui& ui, bool editModeOn, bool dockPassthroughCentral) {
-	m_ui = &ui;
 	ui.setDockPassthroughCentral(dockPassthroughCentral);
-	if (editModeOn) {
-		ui.setEditMode(true);
+	auto* engine = ui.getRigKitEngine();
+	m_shell = engine ? guiShell(*engine) : nullptr;
+	if (!m_shell) {
+		spdlog::warn("[rigDocumentShell] attachChrome: no GuiShell bound to engine");
+		return;
 	}
-	ui.registerFileAction(
-		"Open...", [this]() { promptOpen(); }, "Ctrl+O");
+	if (editModeOn && engine->editModeEnabled()) {
+		m_shell->setEditMode(true);
+	}
+	m_shell->commands().registerFileAction("Open...", [this]() { promptOpen(); }, "Ctrl+O");
 }
 
 void DocumentShell::promptOpen() {
-	if (!m_ui) {
+	if (!m_shell) {
 		spdlog::warn("[rigDocumentShell] promptOpen: attachChrome first");
 		return;
 	}
-	m_ui->openFileDialog("Open Rig document", m_filters, [this](const std::string& path) {
+	m_shell->openFileDialog("Open Rig document", m_filters, [this](const std::string& path) {
 		if (path.empty() || !m_onOpen) {
 			return;
 		}
-		m_ui->noteRecentFile(path);
+		m_shell->commands().noteRecentFile(path);
 		m_onOpen(path);
 	});
 }
