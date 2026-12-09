@@ -37,7 +37,7 @@ void rigDocumentShell::ensureSkippedKeys() {
 		spdlog::warn("[rigDocumentShell] no IMui - chrome skipped (need rigImGui)");
 		return;
 	}
-	auto* mui = authorMui(*engine);
+	auto* mui = rigImGui::mui(engine);
 	auto* wm = mui ? mui->getWindowManager() : nullptr;
 	if (!wm || wm->getWindow<SkippedKeysWindow>("Skipped keys")) {
 		return;
