@@ -9,7 +9,7 @@ Desktop **UI chrome** for hosts that open Rig documents (`.rig`) - today [RigVie
 | This pack | Not this pack |
 |-----------|----------------|
 | File > Open (default filters: `.rig`, `.json`; `.pg` legacy) | Load / serialize / Contract import (**rigProject** owns those codecs) |
-| Pages panel (`#include "PagesWindow.h"` then `createWindow<rig::PagesWindow>()`) | Present geometry / GLSL to **RigViewer** |
+| Pages panel (`#include "PagesWindow.h"` then `createWindow<rigkit::PagesWindow>()`) | Present geometry / GLSL to **RigViewer** |
 | Skipped-keys window + document title | Run Lua SUDE to **RigPlayer** |
 | Edit Mode / dock passthrough / `needsPlayer` | Generic chrome for plotter / OSC / other hosts |
 
